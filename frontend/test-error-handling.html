@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Error Handling</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div style="padding: 20px;">
+        <h2>Test Error Handling</h2>
+        <button onclick="testJSONError()">Test JSON Error</button>
+        <button onclick="testStringError()">Test String Error</button>
+        <button onclick="testObjectError()">Test Object Error</button>
+    </div>
+    
+    <script src="/js/common.js"></script>
+    <script>
+        function testJSONError() {
+            toast('{"error":"You have already requested a test drive for this vehicle."}', 'error');
+        }
+        
+        function testStringError() {
+            toast('You have already requested a test drive for this vehicle.', 'error');
+        }
+        
+        function testObjectError() {
+            toast({error: 'You have already requested a test drive for this vehicle.'}, 'error');
+        }
+    </script>
+</body>
+</html>

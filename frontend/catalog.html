@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Inventory • SNS Travels</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container row">
+      <div class="brand"><img src="/images/logo.png" class="logo"><span class="brand-text">SNS Travels</span></div>
+      <nav class="nav"><a href="/">Home</a><a class="active" href="/catalog.html">Inventory</a></nav>
+      <div class="nav-cta"><a href="/login.html" class="btn">Login</a></div>
+    </div>
+  </header>
+
+  <main class="container catalog">
+    <aside class="sidebar">
+      <h3>Filters</h3>
+      <div class="filter-group">
+        <label>Condition</label>
+        <select id="f_condition"><option value="all">All</option><option>New</option><option>Used</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Category</label>
+        <select id="f_category"><option value="all">All</option><option>Car</option><option>Bike</option><option>Bus</option><option>Van</option><option>Truck</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Fuel</label>
+        <select id="f_fuel"><option value="all">All</option><option>Petrol</option><option>Diesel</option><option>Electric</option><option>Hybrid</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Transmission</label>
+        <select id="f_trans"><option value="all">All</option><option>Manual</option><option>Automatic</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Price Range</label>
+        <input id="f_min" type="number" class="input" placeholder="Min"> <br/><br/>
+        <input id="f_max" type="number" class="input" placeholder="Max">
+      </div>
+      <div class="filter-actions"><a class="btn ghost" href="/catalog.html">Reset</a></div>
+    </aside>
+    <section>
+      <h2>Search Results</h2>
+      <div id="catalogGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© <span id="year"></span> SNS Travels.</p></div></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/catalog.js"></script>
+</body>
+</html>

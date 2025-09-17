@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | SNS Travels</title>
+    <!-- Links to stylesheets for consistent design -->
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container row">
+            <a href="/" class="brand"><img src="/images/logo.png" alt="Logo" class="logo"><span class="brand-text">SNS Travels</span></a>
+            <nav class="nav">
+    <a href="/">Home</a>
+    <a href="/vehicles.html">Vehicles</a>
+    <a href="/wishlist.html">Wishlist</a>
+    <a href="/my-bookings.html">My Bookings</a>
+    <a href="/my-test-drives.html">Test Drives</a>
+</nav>
+            <div class="nav-cta"></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="card" style="max-width: 500px; margin: 40px auto; padding: 20px;">
+            <h2>My Profile</h2>
+            <p class="muted">Update your personal information below.</p>
+            <form id="profileForm" style="margin-top: 20px;">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="full_name" class="input" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="input" readonly style="background-color: var(--panel-2); cursor: not-allowed;">
+                    <small class="muted">Email cannot be changed.</small>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="input">
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" class="input" rows="3"></textarea>
+                </div>
+                <button type="submit" id="saveBtn" class="btn primary" style="width: 100%;">Update Profile</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/profile.js"></script>
+</body>
+</html>

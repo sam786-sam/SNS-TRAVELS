@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Our Vehicles • SNS Travels</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container row">
+            <a href="/" class="brand"><img src="/images/logo.png" class="logo"><span class="brand-text">SNS Travels</span></a>
+            <nav class="nav">
+    <a href="/">Home</a>
+    <a href="/vehicles.html">Vehicles</a>
+    <a href="/wishlist.html">Wishlist</a>
+    <a href="/my-bookings.html">My Bookings</a>
+    <a href="/my-test-drives.html">Test Drives</a>
+</nav>
+            <div class="nav-cta"></div>
+        </div>
+    </header>
+    <main class="container catalog">
+        <aside class="sidebar">
+            <h3>Filter Vehicles</h3>
+            <div class="filter-group"><label>Condition</label><select id="f_condition"><option value="all">All</option><option>New</option><option>Used</option></select></div>
+            <div class="filter-group"><label>Category</label><select id="f_category"><option value="all">All</option><option>Car</option><option>Bike</option><option>Bus</option><option>Van</option><option>Truck</option></select></div>
+            <div class="filter-group"><label>Fuel</label><select id="f_fuel"><option value="all">All</option><option>Petrol</option><option>Diesel</option><option>Electric</option><option>Hybrid</option></select></div>
+            <div class="filter-actions"><button id="resetFilters" class="btn ghost">Reset</button></div>
+        </aside>
+        <section>
+            <h2>All Available Vehicles</h2>
+            <div id="catalogGrid" class="grid"></div>
+        </section>
+    </main>
+    <footer class="footer"><div class="container"><p>© <span id="year"></span> SNS Travels.</p></div></footer>
+    <script src="/js/common.js"></script>
+    <script src="/js/vehicles.js"></script> <!-- Correct script name -->
+</body>
+</html>

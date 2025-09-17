@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Vehicles | SNS Travels Admin</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="admin">
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-text">SNS Admin</span></div>
+        <nav>
+            <a href="/admin-dashboard.html">Dashboard</a>
+            <a href="/admin-vehicles.html" class="active">Vehicles</a>
+            <a href="/admin-purchases.html">Purchases</a>
+            <a href="/admin-test-drives.html">Test Drives</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="/" class="btn ghost">Back to Site</a>
+        </div>
+    </aside>
+    <main>
+        <h1 id="formTitle">Add New Vehicle</h1>
+        
+        <form id="vehicleForm" class="card" style="padding: 20px;">
+            <div class="form-grid">
+                <!-- Column 1 -->
+                <div>
+                    <div class="form-group"><label>Title*</label><input type="text" name="title" class="input"></div>
+                    <div class="form-group"><label>Brand*</label><input type="text" name="brand" class="input"></div>
+                    <div class="form-group"><label>Model</label><input type="text" name="model" class="input"></div>
+                    <div class="form-group"><label>Year</label><input type="number" name="year" class="input" placeholder="e.g., 2024"></div>
+                    <div class="form-group"><label>Price (INR)*</label><input type="number" name="price" class="input"></div>
+                    <div class="form-group"><label>Color</label><input type="text" name="color" class="input"></div>
+                    <div class="form-group"><label>Description</label><textarea name="description" class="input" rows="4"></textarea></div>
+                </div>
+                <!-- Column 2 -->
+                <div>
+                    <div class="form-group"><label>Category</label>
+                        <select name="category" class="input"><option>Car</option><option>Bike</option><option>Bus</option><option>Van</option><option>Truck</option></select>
+                    </div>
+                    <div class="form-group"><label>Condition</label>
+                        <select name="condition" class="input"><option>New</option><option>Used</option></select>
+                    </div>
+                     <div class="form-group"><label>Status</label>
+                        <select name="status" class="input"><option value="available">Available</option><option value="sold">Sold</option><option value="pending">Pending</option></select>
+                    </div>
+                    <div class="form-group"><label>Fuel Type</label>
+                        <select name="fuel_type" class="input"><option>Petrol</option><option>Diesel</option><option>Electric</option><option>Hybrid</option></select>
+                    </div>
+                    <div class="form-group"><label>Transmission</label>
+                        <select name="transmission" class="input"><option>Manual</option><option>Automatic</option></select>
+                    </div>
+                    <div class="form-group"><label>Mileage (km)</label><input type="number" name="mileage" class="input"></div>
+                    <div class="form-group"><label>Seating Capacity</label><input type="number" name="seating_capacity" class="input"></div>
+                    <div class="form-group">
+                        <label>Cover Image</label>
+                        <input type="file" name="cover" id="cover_image_input" accept="image/*" class="input">
+                        <img src="/images/placeholder.jpg" id="coverImagePreview" alt="Cover preview" class="image-preview">
+                    </div>
+                    <div class="form-group">
+                        <label>Additional Images <span class="muted">(Optional)</span></label>
+                        <input type="file" name="gallery" id="gallery_images_input" accept="image/*" multiple class="input">
+                        <div id="galleryPreview" class="gallery-preview"></div>
+                        <small class="muted">Hold Ctrl/Cmd to select multiple images</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Custom Specifications Section -->
+            <div class="form-section">
+                <h3>Custom Specifications</h3>
+                <div class="custom-specs-section">
+                    <div class="spec-form">
+                        <input type="text" id="specKey" placeholder="Specification name" class="input">
+                        <input type="text" id="specValue" placeholder="Specification value" class="input">
+                        <button type="button" id="addSpecBtn" class="btn primary">Add Specification</button>
+                    </div>
+                    <div class="custom-specs-list" id="customSpecsList"></div>
+                    <!-- --- THIS IS THE FIX: Changed name="custom_specs" to name="specs" --- -->
+                    <input type="hidden" name="specs" id="customSpecsData">
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" id="submitBtn" class="btn primary">Add Vehicle</button>
+                <button type="button" id="cancelBtn" class="btn ghost">Cancel</button>
+            </div>
+        </form>
+
+        <h2 style="margin-top: 24px;">Existing Vehicles</h2>
+        <div class="table-container">
+            <table id="vehicleTable" class="table">
+                <thead><tr><th>ID</th><th>Image</th><th>Title</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="vehicleTableBody"></tbody>
+            </table>
+        </div>
+    </main>
+</div>
+<script src="/js/common.js"></script>
+<script src="/js/admin-vehicles.js"></script>
+</body>
+</html>

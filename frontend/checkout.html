@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | SNS Travels</title>
+    <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container row">
+            <a href="/" class="brand"><img src="/images/logo.png" alt="Logo" class="logo"><span class="brand-text">SNS Travels</span></a>
+            <nav class="nav">
+                <a href="/">Home</a>
+                <a href="/my-bookings.html">My Bookings</a>
+            </nav>
+            <div class="nav-cta"></div>
+        </div>
+    </header>
+    <main class="container">
+        <div class="card" style="max-width: 500px; margin: 40px auto; padding: 20px;">
+            <h2>Complete Your Booking</h2>
+            <p>Please pay the advance amount of <strong id="amount" style="color: var(--accent);">...</strong> to confirm your booking.</p>
+            
+            <div id="payment-details" style="text-align: center; margin-top: 20px;">
+                <!-- This is where the QR code will appear -->
+                <p id="qr-loading" class="muted">Generating secure QR Code...</p>
+                <img id="upiQR" src="" alt="UPI QR Code" style="display: none; max-width: 250px; margin: auto;">
+                <p>Or use UPI URI: <code id="upiUri">...</code></p>
+            </div>
+
+            <hr style="border-color: var(--border); margin: 20px 0;">
+
+            <h3>Upload Payment Proof</h3>
+            <form id="paymentProofForm">
+                <label for="proof-upload">Select a screenshot of your completed payment:</label>
+                <input type="file" name="paymentProof" id="proof-upload" class="input" required accept="image/*">
+                <button type="submit" class="btn primary" style="margin-top: 10px; width: 100%;">Submit Proof & Finalize</button>
+            </form>
+        </div>
+    </main>
+    <script src="/js/common.js"></script>
+    <script src="/js/checkout.js"></script>
+</body>
+</html>

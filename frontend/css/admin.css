@@ -1,0 +1,260 @@
+/* Simple admin layout */
+.admin{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.admin .sidebar{position:sticky;top:0;height:100vh;padding:18px;background:#0f1422;border-right:1px solid var(--border)}
+.admin .sidebar a{display:block;padding:10px;border-radius:10px;color:#cbd5e1}
+.admin .sidebar a.active,.admin .sidebar a:hover{background:#151b2a;color:#fff}
+.admin main{padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:#151b2a;border:1px solid var(--border);border-radius:12px;padding:14px}
+.chart{background:#151b2a;border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:12px;height:360px;display:grid;place-items:center;color:#93a0b6}
+/* --- New Dashboard Styles --- */
+
+/* Main content area padding */
+.admin main {
+    padding: 24px;
+}
+
+.admin main h1 {
+    margin-top: 0;
+}
+
+.admin main .muted {
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+/* Sidebar footer for logout button */
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* KPI Grid Layout */
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+/* Individual KPI Card Styling */
+.kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.kpi-label {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.kpi-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 4px 0;
+}
+
+.kpi-desc {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Chart Placeholder */
+.chart-container h2 {
+    margin-bottom: 12px;
+}
+.chart {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    height: 360px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+}
+/* --- New styles for Vehicle Management Page --- */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-actions {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+}
+
+.image-preview {
+    max-width: 200px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.table-img {
+    width: 100px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Gallery preview styles */
+.gallery-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.gallery-preview-item {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.gallery-preview-item img {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-preview-item .remove-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: rgba(239, 68, 68, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.gallery-preview-item .remove-btn:hover {
+    background: rgb(239, 68, 68);
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+/* --- Styles for New Admin Bookings Table --- */
+
+.vehicle-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.table .status-select {
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-transform: capitalize;
+}
+
+/* Specific badges for booking types */
+.badge.status-purchase { background: var(--accent-2); color: #111; }
+.badge.status-test-drive { background: var(--muted); color: #111; }
+
+.badge.status-available { background: var(--success); color: #111; }
+.badge.status-sold { background: var(--danger); color: #fff; }
+.badge.status-pending { background: var(--accent); color: #111; }
+
+/* Custom Specifications Styles */
+.form-section {
+    margin-top: 32px;
+    padding: 20px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.form-section h3 {
+    margin: 0 0 20px 0;
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.custom-specs-section {
+    width: 100%;
+}
+
+.spec-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.custom-specs-list {
+    margin-bottom: 16px;
+}
+
+.custom-spec-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.custom-spec-item:last-child {
+    margin-bottom: 0;
+}
+
+.custom-spec-item span {
+    flex: 1;
+    color: var(--text);
+}
+
+@media (max-width: 768px) {
+    .spec-form {
+        grid-template-columns: 1fr;
+    }
+    
+    .custom-spec-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .custom-spec-item button {
+        align-self: flex-end;
+    }
+}

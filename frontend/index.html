@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SNS Travels - Premier Vehicle Dealership</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container row">
+      <a href="/" class="brand"><img src="/images/logo.png" alt="Logo" class="logo"><span class="brand-text">SNS Travels</span></a>
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/vehicles.html">Vehicles</a>
+        <a href="/wishlist.html">Wishlist</a>
+        <a href="/my-bookings.html">My Bookings</a>
+        <a href="/my-test-drives.html">Test Drives</a>
+      </nav>
+      <div class="nav-cta"><!-- JS will render buttons here --></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- This is the new two-column layout for the hero section -->
+    <div class="home-hero-layout">
+        
+        <!-- Column 1: The Vehicle Slideshow -->
+        <div class="hero-slider-container">
+            <!-- This is where JavaScript will inject the vehicle content -->
+            <div id="heroSliderContent" class="hero-slide">
+                <p class="muted" style="text-align: center;">Loading latest vehicles...</p>
+            </div>
+            
+            <!-- Navigation Buttons for the Slideshow -->
+            <button id="heroPrevBtn" class="hero-nav prev" title="Previous Vehicle">‹</button>
+            <button id="heroNextBtn" class="hero-nav next" title="Next Vehicle">›</button>
+        </div>
+
+        <!-- Column 2: The Contact & Info Card -->
+        <aside class="contact-info-card">
+            <h2>SNS TRAVELS</h2>
+            <div class="info-item">
+                <span class="info-label">Contact Number</span>
+                <p class="info-value">+91 9390783790</p>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Our Location</span>
+                <p class="info-value">
+                    Badvel Road, Mydukur,<br>
+                    Near Petrol Bunk,<br>
+                    Kadapa Dist, Andhra Pradesh
+                </p>
+            </div>
+            <a href="/vehicles.html" class="btn primary" style="width:100%; margin-top: auto;">Explore All Vehicles</a>
+        </aside>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><p>© <span id="year"></span> SNS Travels | <a href="/login.html">Admin Login</a></p></div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

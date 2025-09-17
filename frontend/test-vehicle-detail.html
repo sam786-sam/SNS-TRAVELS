@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Vehicle Detail</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Testing Vehicle Detail</h1>
+        <div id="vehicleDetailContainer">
+            <p>Loading...</p>
+        </div>
+    </div>
+    
+    <script src="/js/common.js"></script>
+    <script>
+        console.log('Test page loaded');
+        console.log('Window.SNS available:', !!window.SNS);
+        
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!window.SNS) {
+                console.error('SNS not available');
+                return;
+            }
+            
+            const { apiGet, fmtMoney } = window.SNS;
+            
+            try {
+                console.log('Testing API call...');
+                const vehicle = await apiGet('/vehicles/1');
+                console.log('Vehicle loaded:', vehicle);
+                
+                const container = document.getElementById('vehicleDetailContainer');
+                container.innerHTML = `
+                    <div style="border: 1px solid #ccc; padding: 20px; margin: 20px 0;">
+                        <h2>${vehicle.title}</h2>
+                        <p><strong>Price:</strong> ${fmtMoney(vehicle.price)}</p>
+                        <p><strong>Brand:</strong> ${vehicle.brand}</p>
+                        <p><strong>Status:</strong> ${vehicle.status}</p>
+                        <img src="${vehicle.cover_image}" alt="${vehicle.title}" style="max-width: 300px;" onerror="this.src='/images/placeholder.jpg'">
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading vehicle:', error);
+                document.getElementById('vehicleDetailContainer').innerHTML = 
+                    `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>

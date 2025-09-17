@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Admin Specs</title>
+    <link rel="stylesheet" href="/frontend/css/styles.css">
+    <style>
+        body { padding: 20px; }
+        .test-container { max-width: 800px; margin: 0 auto; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h2>Admin Specifications Test</h2>
+        
+        <!-- Simulate the specs section -->
+        <div class="specs">
+            <h3>Specifications</h3>
+            <div class="specs-grid">
+                <div class="spec"><div class="k">Brand</div><div class="v">Toyota</div></div>
+                <div class="spec"><div class="k">Model</div><div class="v">Camry</div></div>
+                <div class="spec"><div class="k">Year</div><div class="v">2022</div></div>
+                <div id="customSpecs"></div>
+            </div>
+            
+            <!-- Admin panel for adding custom specifications -->
+            <div id="adminSpecsPanel" class="admin-panel" style="display: none;">
+                <h4>Admin: Add Custom Specification</h4>
+                <div class="spec-form">
+                    <input type="text" id="specKey" placeholder="Specification name" />
+                    <input type="text" id="specValue" placeholder="Specification value" />
+                    <button id="addSpecBtn" class="btn primary">Add Specification</button>
+                </div>
+                <div class="added-specs">
+                    <h5>Custom Specifications:</h5>
+                    <div id="customSpecsList"></div>
+                </div>
+            </div>
+            
+            <button id="toggleAdminPanel" class="btn ghost admin-toggle" style="margin-top: 10px;">Admin: Manage Specifications</button>
+        </div>
+
+        <!-- Purchase test -->
+        <div style="margin-top: 40px;">
+            <h3>Purchase Test</h3>
+            <button id="purchaseBtn" class="btn success">Purchase (with ₹10,000 advance)</button>
+        </div>
+    </div>
+
+    <!-- Mock SNS object for testing -->
+    <script>
+        window.SNS = {
+            $: (selector) => document.querySelector(selector),
+            apiGet: async (url) => {
+                console.log('Mock API GET:', url);
+                return { custom_specs: {} };
+            },
+            apiPost: async (url, data) => {
+                console.log('Mock API POST:', url, data);
+                return { message: 'Success' };
+            },
+            toast: (message, type = 'info') => {
+                console.log('Toast:', type, message);
+                alert(`${type.toUpperCase()}: ${message}`);
+            }
+        };
+
+        // Mock current vehicle
+        let currentVehicle = { vehicle_id: 123 };
+
+        // Simple admin specs functionality
+        function initializeAdminSpecs() {
+            let customSpecs = {};
+            
+            const toggleBtn = document.getElementById('toggleAdminPanel');
+            const adminPanel = document.getElementById('adminSpecsPanel');
+            const addSpecBtn = document.getElementById('addSpecBtn');
+            const specKeyInput = document.getElementById('specKey');
+            const specValueInput = document.getElementById('specValue');
+            const customSpecsList = document.getElementById('customSpecsList');
+            const customSpecsContainer = document.getElementById('customSpecs');
+            
+            // Toggle admin panel visibility
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    const isHidden = adminPanel.style.display === 'none';
+                    adminPanel.style.display = isHidden ? 'block' : 'none';
+                    toggleBtn.textContent = isHidden ? 'Hide Admin Panel' : 'Admin: Manage Specifications';
+                });
+            }
+            
+            // Add new specification
+            if (addSpecBtn) {
+                addSpecBtn.addEventListener('click', addCustomSpec);
+            }
+            
+            function addCustomSpec() {
+                const key = specKeyInput?.value.trim();
+                const value = specValueInput?.value.trim();
+                
+                if (!key || !value) {
+                    window.SNS.toast('Please enter both specification name and value', 'error');
+                    return;
+                }
+                
+                // Add to custom specs object
+                customSpecs[key] = value;
+                
+                // Update the main specs display
+                updateCustomSpecsDisplay();
+                
+                // Update the admin list
+                updateAdminSpecsList();
+                
+                // Clear inputs
+                specKeyInput.value = '';
+                specValueInput.value = '';
+                
+                window.SNS.toast('Specification added successfully!', 'success');
+            }
+            
+            function updateCustomSpecsDisplay() {
+                if (!customSpecsContainer) return;
+                
+                const spec = (k, val) => `<div class="spec"><div class="k">${k}</div><div class="v">${val ?? '-'}</div></div>`;
+                customSpecsContainer.innerHTML = Object.entries(customSpecs)
+                    .map(([key, value]) => spec(key, value))
+                    .join('');
+            }
+            
+            function updateAdminSpecsList() {
+                if (!customSpecsList) return;
+                
+                customSpecsList.innerHTML = Object.entries(customSpecs)
+                    .map(([key, value]) => `
+                        <div class="custom-spec-item">
+                            <span><strong>${key}:</strong> ${value}</span>
+                            <button class="btn ghost small" onclick="removeCustomSpec('${key}')">Remove</button>
+                        </div>
+                    `).join('');
+            }
+            
+            // Make removeCustomSpec globally accessible
+            window.removeCustomSpec = (key) => {
+                delete customSpecs[key];
+                updateCustomSpecsDisplay();
+                updateAdminSpecsList();
+                window.SNS.toast('Specification removed!', 'success');
+            };
+        }
+
+        // Purchase functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeAdminSpecs();
+            
+            const purchaseBtn = document.getElementById('purchaseBtn');
+            if (purchaseBtn) {
+                purchaseBtn.addEventListener('click', () => {
+                    // Redirect to checkout with advance payment amount
+                    const advancePayment = 10000;
+                    const url = `/checkout.html?id=${currentVehicle.vehicle_id}&advance=${advancePayment}`;
+                    console.log('Would redirect to:', url);
+                    window.SNS.toast(`Redirecting to checkout with ₹${advancePayment} advance payment`, 'info');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
